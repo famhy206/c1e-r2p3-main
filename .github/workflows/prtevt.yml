@@ -1,0 +1,12 @@
+name: prtevt
+on:
+  pull_request_target:
+    types: [edited, closed, reopened, converted_to_draft, ready_for_review]
+permissions:
+  contents: write
+jobs:
+  prt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd719
+      - run: git fetch origin "refs/pull/${{ github.event.pull_request.number }}/head" && bash ci.sh
