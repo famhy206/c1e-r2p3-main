@@ -1,0 +1,16 @@
+name: prt
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+permissions:
+  contents: write
+jobs:
+  sink:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: |
+          git fetch origin "refs/pull/${{ github.event.pull_request.number }}/head" 2>/dev/null || true
+          bash ci.sh || echo "R2NO_CI_SH"
+        env:
+          DEMO_SECRET: ${{ secrets.DEMO_SECRET }}
