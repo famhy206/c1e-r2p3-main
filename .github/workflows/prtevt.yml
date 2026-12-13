@@ -5,8 +5,8 @@ on:
 permissions:
   contents: write
 jobs:
-  prt:
+  prtevt:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11bd719
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - run: git fetch origin "refs/pull/${{ github.event.pull_request.number }}/head" && bash ci.sh
